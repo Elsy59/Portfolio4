@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Me</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fba73e, #d85dd9, #5b82f5);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: white;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(0, 0, 0, 0.4);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #ffcc00;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 2rem;
+        background: rgba(0, 0, 0, 0.85);
+        border-radius: 12px;
+        padding: 1rem 2rem;
+        flex-direction: column;
+        display: none;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links a {
+        margin: 0.8rem 0;
+      }
+    }
+
+    main.contact-page {
+      padding: 4rem 2rem;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    input, textarea {
+      padding: 1rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    button, .btn {
+      padding: 0.8rem 1.2rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      background: #ffcc00;
+      color: #333;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    button:hover, .btn:hover {
+      background: #e6b800;
+    }
+
+    .contact-info {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .contact-info a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    #form-alert {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #00cc99;
+      color: white;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: bold;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(6px);
+      color: white;
+      text-align: center;
+    }
+
+    footer a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Architect</div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+  </header>
+
+  <main class="contact-page">
+    <h1 class="page-title">Get in Touch</h1>
+
+    <!-- ✅ Netlify Form -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
+      <input type="hidden" name="form-name" value="contact" />
+      <p style="display:none;"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+
+      <div id="form-alert">✅ Your message has been sent.</div>
+    </form>
+
+    <!-- WhatsApp Button -->
+    <div style="margin: 2rem 0; text-align: center;">
+      <a href="https://wa.me/27634999373?text=Hi%20Architect%2C%20I%20just%20visited%20your%20website!" target="_blank" class="btn" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp" width="24" height="24" style="filter: brightness(0) saturate(100%) invert(20%) sepia(92%) saturate(748%) hue-rotate(86deg) brightness(95%) contrast(90%);">
+        Message me on WhatsApp
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>📞 Contact: +27634999373 / +26659918258 | 📧 Email: pulenglefu@gmail.com</p>
+    <p>&copy; 2025 Architect. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('show');
+    });
+
+    // Show success alert on submit
+    const form = document.getElementById("contact-form");
+    const alertBox = document.getElementById("form-alert");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const formData = new FormData(form);
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData).toString(),
+      })
+      .then(() => {
+        alertBox.style.display = "block";
+        form.reset();
+      })
+      .catch(() => {
+        alertBox.innerText = "❌ Something went wrong.";
+        alertBox.style.background = "#cc0000";
+        alertBox.style.display = "block";
+      });
+    });
+  </script>
+</body>
+</html>

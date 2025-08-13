@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Me</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fba73e, #d85dd9, #5b82f5);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: white;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ffcc00;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 2rem;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(6px);
+        border-radius: 12px;
+        display: none;
+        flex-direction: column;
+        padding: 1rem 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      }
+
+      .nav-links a {
+        margin: 0.8rem 0;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+    }
+
+    .about-section {
+      max-width: 800px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+      text-align: center;
+    }
+
+    .about-section h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .about-section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #f0f0f0;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    footer {
+  margin-top: 4rem;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+    footer a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+    .testimonials {
+  margin-top: 4rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #ffcc00;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.testimonial-slider {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  padding: 0 2rem;
+}
+
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  transition: transform 0.3s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+}
+
+.testimonial-card p {
+  font-size: 1.05rem;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.testimonial-card span {
+  display: block;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Architect</div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+     
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="about-section">
+    <h1>About Me</h1>
+    <p>
+      Hi! I'm a passionate web developer and creative designer who enjoys bringing digital ideas to life.
+      Whether it's building stunning websites, creating bold graphic visuals, or helping with day-to-day
+      virtual assistance, I’m here to make your work smoother and your brand shine.
+    </p>
+    <p>
+      I specialize in Website development - HTML, CSS, JavaScript,Website design,Graphic design-video editing, flyers, posters and logo, with experience across both tech and design.
+      Check out my <a href="projects.html" style="color: #ffcc00;">Projects</a> and <a href="services.html" style="color: #ffcc00;">Services</a> to learn more about what I do.
+    </p>
+  </section>
+  <section class="testimonials">
+  <h2>What Clients Say</h2>
+  <div class="testimonial-slider">
+    <div class="testimonial-card">
+      <p>"The website she built exceeded my expectations. Fast, clean and exactly what I needed!"</p>
+      <span>— Sarah M., Small Biz Owner</span>
+    </div>
+    <div class="testimonial-card">
+      <p>"Her designs are stunning and professional. Will definitely hire again!"</p>
+      <span>— Jacob T., Content Creator</span>
+    </div>
+    <div class="testimonial-card">
+      <p>"Timely delivery, great communication, and beautiful visuals every time."</p>
+      <span>— Zanele P., Entrepreneur</span>
+    </div>
+  </div>
+</section>
+<footer>
+  <div style="margin-top: 1rem;">
+    <a href="https://wa.me/27634999373?text=Hi%20Architect%2C%20I%20came%20across%20your%20site!" target="_blank" title="Message me on WhatsApp">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp" width="28" height="28" style="filter: brightness(0) saturate(100%) invert(38%) sepia(93%) saturate(1000%) hue-rotate(85deg) brightness(95%) contrast(92%); vertical-align: middle;">
+    </a>
+  </div>
+  <p>© 2025 Architect. All Rights Reserved | <a href="contact.html">Contact Me</a></p>
+</footer>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('show');
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
+<script>
+  fetch('/content/pages/about.md')
+    .then(res => res.text())
+    .then(text => {
+      // Extract YAML front matter from .md
+      const match = /^---([\s\S]*?)---/m.exec(text);
+      const data = jsyaml.load(match[1]);
+      
+      // Fill in content
+      document.querySelector('h1').textContent = data.title;
+      const paras = document.querySelectorAll('.about-section p');
+      if (paras[0]) paras[0].textContent = data.paragraphs[0];
+      if (paras[1]) paras[1].textContent = data.paragraphs[1];
+      
+      const testimonials = document.querySelector('.testimonial-slider');
+      testimonials.innerHTML = data.testimonials.map(t =>
+        `<div class="testimonial-card">
+         <p>"${t.quote}"</p>
+         <span>— ${t.author}</span>
+       </div>`
+      ).join('');
+      
+      document.querySelector('footer a').href = data.whatsapp;
+    });
+</script>
+</body>
+</html>

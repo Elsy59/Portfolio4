@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Services</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fba73e, #d85dd9, #5b82f5);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      color: white;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(0, 0, 0, 0.4);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ffcc00;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      
+      .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 2rem;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(6px);
+        border-radius: 12px;
+        display: none;
+        flex-direction: column;
+        padding: 1rem 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      }
+      
+      .nav-links a {
+        margin: 0.8rem 0;
+      }
+      
+      .nav-links.show {
+        display: flex;
+      }
+    }
+
+    .services-page {
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #ffcc00;
+    }
+
+    .service-card p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .service-card a {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.6rem 1.2rem;
+      background: #ffcc00;
+      color: #333;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .service-card a:hover {
+      background: #e6b800;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(6px);
+      color: white;
+      text-align: center;
+    }
+
+    footer a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Architect</div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <nav class="nav-links" id="nav-links">
+       <a href="index.html">Home</a> 
+      <a href=about.html>About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="services-page">
+    <h1 class="page-title">My Services</h1>
+    <div class="services-list">
+      <div class="service-card">
+        <h3>Web Development</h3>
+        <p>I build responsive, user-friendly websites using HTML, CSS, and JavaScript. Whether it’s a landing page, portfolio, or dashboard — I bring ideas to life.</p>
+        <a href="projects.html">Check out my work</a>
+      </div>
+      <div class="service-card">
+        <h3>Graphic Design</h3>
+        <p>Need eye-catching visuals? I design logos, social media content, flyers, and branding that speaks to your audience and makes an impression.</p>
+        <a href="projects.html#graphic-design">Check out my work</a>
+      </div>
+      <div class="service-card">
+        <h3>Virtual Assistance</h3>
+        <p>I help you stay organized and productive — from managing tasks, emails, to light content creation and support, so you can focus on what matters most.</p>
+        <a href="projects.html">Check out my work</a>
+      </div>
+    </div>
+  </main>
+
+<footer>
+   <div style="margin-top: 1rem;">
+   <a href="https://wa.me/27634999373?text=Hi%20Architect%2C%20I%20came%20across%20your%20site!" target="_blank" title="Message me on WhatsApp">
+     <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp" width="28" height="28" style="filter: brightness(0) saturate(100%) invert(38%) sepia(93%) saturate(1000%) hue-rotate(85deg) brightness(95%) contrast(92%); vertical-align: middle;">
+   </a>
+ </div>
+  <p>© 2025 Architect. All Rights Reserved | <a href="contact.html">Contact Me</a></p>
+</footer>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>
